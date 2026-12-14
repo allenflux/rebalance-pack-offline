@@ -1,4 +1,4 @@
-# Rebalance-Pack · 接线图册
+# Rebalance Pack · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[下一页](ports-02.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `ConditioningFreeze`　·　菜单 `Rebalance-Pack/conditioning`
 
-```mermaid
-flowchart LR
-    N["Conditioning Freeze"]
-    A["conditioning · CONDITIONING<br/>filename · STRING"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Conditioning Freeze · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -44,15 +36,7 @@ flowchart LR
 
 工作流标识 `ConditioningIdeogram4Rebalance`　·　菜单 `Rebalance-Pack/conditioning`
 
-```mermaid
-flowchart LR
-    N["Conditioning Ideogram4 Rebalance"]
-    A["conditioning · CONDITIONING<br/>multiplier · FLOAT<br/>per_layer_weights · STRING"] -->|必填| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Conditioning Ideogram4 Rebalance · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -67,15 +51,7 @@ flowchart LR
 
 工作流标识 `ConditioningKrea2Rebalance`　·　菜单 `Rebalance-Pack/conditioning`
 
-```mermaid
-flowchart LR
-    N["Conditioning Krea2 Rebalance"]
-    A["conditioning · CONDITIONING<br/>multiplier · FLOAT<br/>per_layer_weights · STRING"] -->|必填| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Conditioning Krea2 Rebalance · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -90,15 +66,7 @@ flowchart LR
 
 工作流标识 `ConditioningMerge`　·　菜单 `Rebalance-Pack/conditioning`
 
-```mermaid
-flowchart LR
-    N["Conditioning Merge"]
-    A["conditioning_1 · CONDITIONING<br/>conditioning_2 · CONDITIONING<br/>mode · COMBO<br/>match_percent · FLOAT<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Conditioning Merge · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -118,15 +86,7 @@ flowchart LR
 
 工作流标识 `ConditioningMergeList`　·　菜单 `Rebalance-Pack/conditioning`
 
-```mermaid
-flowchart LR
-    N["Conditioning Merge (List)"]
-    A["conditioning · CONDITIONING<br/>mode · COMBO<br/>match_percent · FLOAT<br/>strength · FLOAT<br/>另有 3 项"] -->|必填| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Conditioning Merge (List) · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -145,17 +105,7 @@ flowchart LR
 
 工作流标识 `ConditioningMergeMulti`　·　菜单 `Rebalance-Pack/conditioning`
 
-```mermaid
-flowchart LR
-    N["Conditioning Merge (Multi)"]
-    A["conditioning_1 · CONDITIONING<br/>mode · COMBO<br/>match_percent · FLOAT<br/>strength · FLOAT<br/>另有 3 项"] -->|必填| N
-    B["conditioning_2 · CONDITIONING<br/>conditioning_3 · CONDITIONING<br/>conditioning_4 · CONDITIONING<br/>conditioning_5 · CONDITIONING"] -->|可选| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Conditioning Merge (Multi) · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -178,15 +128,7 @@ flowchart LR
 
 工作流标识 `ConditioningUnfreeze`　·　菜单 `Rebalance-Pack/conditioning`
 
-```mermaid
-flowchart LR
-    N["Conditioning Unfreeze"]
-    A["filename · STRING"] -->|必填| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Conditioning Unfreeze · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -199,17 +141,7 @@ flowchart LR
 
 工作流标识 `Ideogram4EncodeRebalance`　·　菜单 `Rebalance-Pack/conditioning`
 
-```mermaid
-flowchart LR
-    N["Ideogram 4 Encode Rebalance"]
-    A["text · STRING<br/>clip · CLIP"] -->|必填| N
-    B["image1 · IMAGE<br/>image1_tokens · COMBO<br/>image2 · IMAGE<br/>image2_tokens · COMBO<br/>另有 4 项"] -->|可选| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Ideogram 4 Encode Rebalance · 接线图](art/node-008.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -231,17 +163,7 @@ flowchart LR
 
 工作流标识 `Ideogram4EditRebalance`　·　菜单 `Rebalance-Pack/conditioning`
 
-```mermaid
-flowchart LR
-    N["Ideogram 4 Image Edit Rebalance"]
-    A["text · STRING<br/>clip · CLIP<br/>steering · FLOAT<br/>layer_multiplier · FLOAT<br/>另有 1 项"] -->|必填| N
-    B["image1 · IMAGE<br/>image1_tokens · COMBO<br/>image2 · IMAGE<br/>image2_tokens · COMBO<br/>另有 4 项"] -->|可选| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Ideogram 4 Image Edit Rebalance · 接线图](art/node-009.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -266,17 +188,7 @@ flowchart LR
 
 工作流标识 `Krea2EncodeRebalance`　·　菜单 `Rebalance-Pack/conditioning`
 
-```mermaid
-flowchart LR
-    N["Krea 2 Encode Rebalance"]
-    A["text · STRING<br/>clip · CLIP"] -->|必填| N
-    B["image1 · IMAGE<br/>image1_tokens · COMBO<br/>image2 · IMAGE<br/>image2_tokens · COMBO<br/>另有 4 项"] -->|可选| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Krea 2 Encode Rebalance · 接线图](art/node-010.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

@@ -1,4 +1,4 @@
-# Rebalance-Pack · 接线图册
+# Rebalance Pack · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-04.md)
 
@@ -16,15 +16,7 @@
 
 工作流标识 `MaskOpacity`　·　菜单 `Rebalance-Pack/mask`
 
-```mermaid
-flowchart LR
-    N["Mask Opacity"]
-    A["mask · MASK<br/>opacity · FLOAT"] -->|必填| N
-    N -->|输出| Z["mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Mask Opacity · 接线图](art/node-041.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -38,15 +30,7 @@ flowchart LR
 
 工作流标识 `UncropMask`　·　菜单 `Rebalance-Pack/mask`
 
-```mermaid
-flowchart LR
-    N["Uncrop Mask"]
-    A["original_mask · MASK<br/>cropped_mask · MASK"] -->|必填| N
-    N -->|输出| Z["uncropped_mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Uncrop Mask · 接线图](art/node-042.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -60,15 +44,7 @@ flowchart LR
 
 工作流标识 `ListDisplay`　·　菜单 `Rebalance-Pack/utilities`
 
-```mermaid
-flowchart LR
-    N["List Display"]
-    A["directory_path · STRING<br/>ext · STRING<br/>filename · COMBO"] -->|必填| N
-    N -->|输出| Z["SELECT · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![List Display · 接线图](art/node-043.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -83,17 +59,7 @@ flowchart LR
 
 工作流标识 `LoadImagesBlaze`　·　菜单 `Rebalance-Pack/utilities`
 
-```mermaid
-flowchart LR
-    N["Load Images (Blaze)"]
-    A["directory_path · STRING<br/>subfolder_depth · INT<br/>width · INT<br/>height · INT<br/>另有 1 项"] -->|必填| N
-    B["cap · INT<br/>start_index · INT"] -->|可选| N
-    N -->|输出| Z["image · IMAGE<br/>mask · MASK<br/>count · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Images (Blaze) · 接线图](art/node-044.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -114,15 +80,7 @@ flowchart LR
 
 工作流标识 `LoraLoaderBlock`　·　菜单 `loaders`
 
-```mermaid
-flowchart LR
-    N["Load LoRA (Block)"]
-    A["model · MODEL<br/>model_type · COMBO<br/>lora_name · COMBO<br/>strength · FLOAT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load LoRA (Block) · 接线图](art/node-045.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

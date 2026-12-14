@@ -1,4 +1,4 @@
-# Rebalance-Pack · 接线图册
+# Rebalance Pack · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-02.md)　·　[下一页](ports-04.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Float10`　·　菜单 `Rebalance-Pack/foundational`
 
-```mermaid
-flowchart LR
-    N["Float 10.00"]
-    A["value · FLOAT"] -->|必填| N
-    N -->|输出| Z["FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Float 10.00 · 接线图](art/node-021.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -42,15 +34,7 @@ flowchart LR
 
 工作流标识 `FloatExact`　·　菜单 `Rebalance-Pack/foundational`
 
-```mermaid
-flowchart LR
-    N["Float Exact"]
-    A["value · FLOAT"] -->|必填| N
-    N -->|输出| Z["FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Float Exact · 接线图](art/node-022.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -63,15 +47,7 @@ flowchart LR
 
 工作流标识 `Input`　·　菜单 `Rebalance-Pack/foundational`
 
-```mermaid
-flowchart LR
-    N["Input"]
-    A["string · STRING"] -->|必填| N
-    N -->|输出| Z["OUT · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Input · 接线图](art/node-023.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -84,15 +60,7 @@ flowchart LR
 
 工作流标识 `ListStringIndex`　·　菜单 `Rebalance-Pack/foundational`
 
-```mermaid
-flowchart LR
-    N["List String Index"]
-    A["list · *<br/>index · INT"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![List String Index · 接线图](art/node-024.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -106,15 +74,7 @@ flowchart LR
 
 工作流标识 `LoadImageFull`　·　菜单 `Rebalance-Pack/foundational`
 
-```mermaid
-flowchart LR
-    N["Load Image Full"]
-    A["image · COMBO"] -->|必填| N
-    N -->|输出| Z["image · IMAGE<br/>mask · MASK<br/>filename · STRING<br/>caption · STRING<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Image Full · 接线图](art/node-025.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -131,15 +91,7 @@ flowchart LR
 
 工作流标识 `LoadImageNewest`　·　菜单 `Rebalance-Pack/foundational`
 
-```mermaid
-flowchart LR
-    N["Load Image Newest"]
-    A["directory_path · STRING<br/>cap · INT"] -->|必填| N
-    N -->|输出| Z["image · IMAGE<br/>mask · MASK<br/>filename · STRING<br/>caption · STRING<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Image Newest · 接线图](art/node-026.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -157,15 +109,7 @@ flowchart LR
 
 工作流标识 `LoadImages`　·　菜单 `Rebalance-Pack/foundational`
 
-```mermaid
-flowchart LR
-    N["Load Images"]
-    A["directory_path · STRING<br/>start_index · INT<br/>cap · INT"] -->|必填| N
-    N -->|输出| Z["image · IMAGE<br/>mask · MASK<br/>filename · STRING<br/>caption · STRING<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Images · 接线图](art/node-027.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -184,15 +128,7 @@ flowchart LR
 
 工作流标识 `OmniNodeAPI`　·　菜单 `Rebalance-Pack/foundational`
 
-```mermaid
-flowchart LR
-    N["Omni Node"]
-    A["prompt · STRING"] -->|必填| N
-    N -->|输出| Z["output_1 · *<br/>output_2 · *<br/>output_3 · *<br/>output_4 · *<br/>另有 20 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Omni Node · 接线图](art/node-028.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -228,17 +164,7 @@ flowchart LR
 
 工作流标识 `OmniNodeGuide`　·　菜单 `Rebalance-Pack/foundational`
 
-```mermaid
-flowchart LR
-    N["Omni Node Guide"]
-    A["api_key · STRING<br/>model · STRING<br/>reasoning_effort · COMBO<br/>service_tier · COMBO"] -->|必填| N
-    B["system_prompt · STRING"] -->|可选| N
-    N --> Z["无数据输出端口"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Omni Node Guide · 接线图](art/node-029.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -254,17 +180,7 @@ flowchart LR
 
 工作流标识 `OmniNode`　·　菜单 `Rebalance-Pack/foundational`
 
-```mermaid
-flowchart LR
-    N["Omni Node Manual"]
-    A["code · STRING"] -->|必填| N
-    B["omni_spec · STRING"] -->|可选| N
-    N -->|输出| Z["output_1 · *<br/>output_2 · *<br/>output_3 · *<br/>output_4 · *<br/>另有 20 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Omni Node Manual · 接线图](art/node-030.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

@@ -1,4 +1,4 @@
-# Rebalance-Pack · 接线图册
+# Rebalance Pack · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-03.md)　·　[下一页](ports-05.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `SaveImages`　·　菜单 `Rebalance-Pack/foundational`
 
-```mermaid
-flowchart LR
-    N["Save Images"]
-    A["images · IMAGE<br/>filename_prefix · STRING<br/>format · COMBO<br/>padding · INT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["images · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Save Images · 接线图](art/node-031.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -46,17 +38,7 @@ flowchart LR
 
 工作流标识 `StringInline5`　·　菜单 `Rebalance-Pack/foundational`
 
-```mermaid
-flowchart LR
-    N["String (Inline 5)"]
-    A["text · STRING"] -->|必填| N
-    B["text_a · STRING<br/>text_b · STRING<br/>text_c · STRING<br/>text_d · STRING<br/>另有 1 项"] -->|可选| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![String (Inline 5) · 接线图](art/node-032.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -74,17 +56,7 @@ flowchart LR
 
 工作流标识 `StringInline`　·　菜单 `Rebalance-Pack/foundational`
 
-```mermaid
-flowchart LR
-    N["String (Inline)"]
-    A["text · STRING"] -->|必填| N
-    B["text_a · STRING<br/>text_b · STRING"] -->|可选| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![String (Inline) · 接线图](art/node-033.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -99,15 +71,7 @@ flowchart LR
 
 工作流标识 `StringToList`　·　菜单 `Rebalance-Pack/foundational`
 
-```mermaid
-flowchart LR
-    N["String to List"]
-    A["string · STRING<br/>delimiter · STRING<br/>strip_items · BOOLEAN<br/>skip_empty · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["list · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![String to List · 接线图](art/node-034.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -123,17 +87,7 @@ flowchart LR
 
 工作流标识 `Switch`　·　菜单 `Rebalance-Pack/foundational`
 
-```mermaid
-flowchart LR
-    N["Switch"]
-    A["switch · BOOLEAN"] -->|必填| N
-    B["on_true · *<br/>on_false · *"] -->|可选| N
-    N -->|输出| Z["OUT · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Switch · 接线图](art/node-035.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -148,15 +102,7 @@ flowchart LR
 
 工作流标识 `BorderMaskDetector`　·　菜单 `Rebalance-Pack/image`
 
-```mermaid
-flowchart LR
-    N["Border Mask   Crop Detector"]
-    A["image · IMAGE<br/>detect_top · BOOLEAN<br/>detect_bottom · BOOLEAN<br/>detect_left · BOOLEAN<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["mask · MASK<br/>cropped_image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Border Mask & Crop Detector · 接线图](art/node-036.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -177,15 +123,7 @@ flowchart LR
 
 工作流标识 `ImageAspectRatioCrop`　·　菜单 `Rebalance-Pack/image`
 
-```mermaid
-flowchart LR
-    N["Image Aspect Ratio Crop"]
-    A["image · IMAGE<br/>aspect_ratios · STRING<br/>crop_position · COMBO<br/>resize_to_target · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["IMAGE<br/>chosen_resolution · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Aspect Ratio Crop · 接线图](art/node-037.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -202,15 +140,7 @@ flowchart LR
 
 工作流标识 `ImageResolutionCap`　·　菜单 `Rebalance-Pack/image`
 
-```mermaid
-flowchart LR
-    N["Image Resolution Cap"]
-    A["image · IMAGE<br/>resolution_cap · INT<br/>downscale_method · COMBO<br/>cap_longest_side · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Resolution Cap · 接线图](art/node-038.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -226,15 +156,7 @@ flowchart LR
 
 工作流标识 `UncropImage`　·　菜单 `Rebalance-Pack/image`
 
-```mermaid
-flowchart LR
-    N["Uncrop Image"]
-    A["original_image · IMAGE<br/>original_mask · MASK<br/>cropped_image · IMAGE"] -->|必填| N
-    N -->|输出| Z["uncropped_image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Uncrop Image · 接线图](art/node-039.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -249,15 +171,7 @@ flowchart LR
 
 工作流标识 `MaskAspectRatioBBox`　·　菜单 `Rebalance-Pack/mask`
 
-```mermaid
-flowchart LR
-    N["Mask Aspect Ratio BBox"]
-    A["mask · MASK<br/>aspect_ratios · STRING<br/>crop_position · COMBO<br/>enforce_min_pixels · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["MASK<br/>chosen_resolution · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Mask Aspect Ratio BBox · 接线图](art/node-040.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

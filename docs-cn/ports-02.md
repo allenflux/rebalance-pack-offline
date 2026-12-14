@@ -1,4 +1,4 @@
-# Rebalance-Pack · 接线图册
+# Rebalance Pack · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-01.md)　·　[下一页](ports-03.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `Krea2EditRebalance`　·　菜单 `Rebalance-Pack/conditioning`
 
-```mermaid
-flowchart LR
-    N["Krea 2 Image Edit Rebalance"]
-    A["text · STRING<br/>clip · CLIP<br/>steering · FLOAT<br/>layer_multiplier · FLOAT<br/>另有 1 项"] -->|必填| N
-    B["image1 · IMAGE<br/>image1_tokens · COMBO<br/>image2 · IMAGE<br/>image2_tokens · COMBO<br/>另有 4 项"] -->|可选| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Krea 2 Image Edit Rebalance · 接线图](art/node-011.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -56,17 +46,7 @@ flowchart LR
 
 工作流标识 `Krea2EditRebalanceSteering`　·　菜单 `Rebalance-Pack/conditioning`
 
-```mermaid
-flowchart LR
-    N["Krea 2 Image Edit Rebalance Steering"]
-    A["text · STRING<br/>clip · CLIP<br/>steering · FLOAT<br/>layer_multiplier · FLOAT"] -->|必填| N
-    B["image1 · IMAGE<br/>image1_tokens · COMBO<br/>image2 · IMAGE<br/>image2_tokens · COMBO<br/>另有 4 项"] -->|可选| N
-    N -->|输出| Z["base · CONDITIONING<br/>conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Krea 2 Image Edit Rebalance Steering · 接线图](art/node-012.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -91,17 +71,7 @@ flowchart LR
 
 工作流标识 `QwenVLListEncodeRebalance`　·　菜单 `Rebalance-Pack/conditioning`
 
-```mermaid
-flowchart LR
-    N["Qwen VL List Encode Rebalance"]
-    A["text · STRING<br/>clip · CLIP"] -->|必填| N
-    B["image1 · IMAGE<br/>image1_tokens · COMBO<br/>image2 · IMAGE<br/>image2_tokens · COMBO<br/>另有 8 项"] -->|可选| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Qwen VL List Encode Rebalance · 接线图](art/node-013.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -127,15 +97,7 @@ flowchart LR
 
 工作流标识 `RebalanceCFG`　·　菜单 `Rebalance-Pack/conditioning`
 
-```mermaid
-flowchart LR
-    N["Rebalance CFG Custom"]
-    A["conditioning_1 · CONDITIONING<br/>conditioning_2 · CONDITIONING<br/>schedule_1 · STRING<br/>schedule_2 · STRING<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Rebalance CFG Custom · 接线图](art/node-014.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -153,15 +115,7 @@ flowchart LR
 
 工作流标识 `RebalanceGuider`　·　菜单 `Rebalance-Pack/conditioning`
 
-```mermaid
-flowchart LR
-    N["Rebalance Guider"]
-    A["positive · CONDITIONING<br/>negative · CONDITIONING<br/>guidance_strength · FLOAT"] -->|必填| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Rebalance Guider · 接线图](art/node-015.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -176,15 +130,7 @@ flowchart LR
 
 工作流标识 `StepRebalance`　·　菜单 `Rebalance-Pack/conditioning`
 
-```mermaid
-flowchart LR
-    N["Step Rebalance"]
-    A["conditioning_1 · CONDITIONING<br/>conditioning_2 · CONDITIONING<br/>step · FLOAT<br/>bound · FLOAT"] -->|必填| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Step Rebalance · 接线图](art/node-016.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -200,15 +146,7 @@ flowchart LR
 
 工作流标识 `Any`　·　菜单 `Rebalance-Pack/foundational`
 
-```mermaid
-flowchart LR
-    N["Any"]
-    A["any · *"] -->|必填| N
-    N -->|输出| Z["any · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Any · 接线图](art/node-017.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -221,15 +159,7 @@ flowchart LR
 
 工作流标识 `SolidColorImage`　·　菜单 `Rebalance-Pack/foundational`
 
-```mermaid
-flowchart LR
-    N["Color Image"]
-    A["width · INT<br/>height · INT<br/>color · STRING"] -->|必填| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Color Image · 接线图](art/node-018.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -244,15 +174,7 @@ flowchart LR
 
 工作流标识 `Concatenate`　·　菜单 `Rebalance-Pack/foundational`
 
-```mermaid
-flowchart LR
-    N["Concatenate"]
-    A["string_1 · STRING<br/>string_2 · STRING<br/>string_3 · STRING<br/>string_4 · STRING<br/>另有 6 项"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Concatenate · 接线图](art/node-019.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -274,15 +196,7 @@ flowchart LR
 
 工作流标识 `FloatNormalized`　·　菜单 `Rebalance-Pack/foundational`
 
-```mermaid
-flowchart LR
-    N["Float 1.00"]
-    A["value · FLOAT"] -->|必填| N
-    N -->|输出| Z["FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Float 1.00 · 接线图](art/node-020.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
