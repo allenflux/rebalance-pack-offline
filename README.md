@@ -1,88 +1,82 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Rebalance Pack · 调整多组提示词对画面构图的影响"></h1>
+# Rebalance Pack
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/124-solid-color.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-合并、冻结或重新平衡多组生成条件，便于独立调整不同提示词的影响。提供 Ideogram 4 和 Krea 2 专用入口，可用于比较多条件组合下的构图变化。
+## 简介
 
-## 使用示例
+合并、冻结或重新平衡多组生成条件，便于独立调整不同提示词的影响。
 
-![分别编码多组提示词 → 合并生成条件 → 调整条件间的权重 → 固定种子对比构图](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 可同时处理最多五组生成条件
+- 分别控制匹配比例和混合强度
+- 可冻结或恢复条件调整
+
+<details>
+<summary>常用参数的可选值</summary>
+
+- [Conditioning Merge (Multi)](docs-cn/ports-01.md#node-6) · `mode`  
+  `top_match` · `average` · `norm_average` · `weighted` · `norm_weighted` · `add` · `subtract` · `max_magnitude` · `min_magnitude` · `concat` · `difference` · `orthogonal`
+
+</details>
+
+<a name="catalog"></a>
+
+[查看全部 45 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>调整主体和背景的提示词权重</summary>
+
+把主体与背景描述分别编码，合并条件后调整它们对构图的影响。固定随机种子，逐次改变权重，观察主体大小与背景细节如何变化。
+
+相关节点　[Conditioning Merge (Multi)](docs-cn/ports-01.md#node-6)
+
+![调整主体和背景的提示词权重](docs-cn/art/workflow.svg)
+
+![Conditioning Merge (Multi) 接线图](docs-cn/art/node-006.svg)
+
+</details>
+
+<details>
+<summary>用色值创建底图</summary>
+
+用十六进制色值 `#7251d0` 填充整张画布。
+
+示例节点　[Color Image](docs-cn/ports-02.md#node-18)
+
+![用色值创建底图](docs-cn/art/node-018.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+[用色值创建底图 · API JSON](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/124-solid-color.json)
+
+预览图尺寸应为 `96 × 64` 像素。
+
+[用完整上下文合成多张参考图 · JSON](workflows/Krea%202%20Edit%20%28Full%20Context%29.json) · [用三张参考图编辑同一场景 · JSON](workflows/krea2_image_edit_workflow%20%283%29.json)
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **2.3.5**　·　**45** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install rebalance-pack-offline@2.3.5 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **Conditioning Freeze**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `Conditioning Merge (Multi)`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [Conditioning Freeze](docs-cn/ports-01.md#node-1) | `ConditioningFreeze` | 2 / 0 | 执行终点 |
-| [Conditioning Ideogram4 Rebalance](docs-cn/ports-01.md#node-2) | `ConditioningIdeogram4Rebalance` | 3 / 0 | `CONDITIONING` |
-| [Conditioning Krea2 Rebalance](docs-cn/ports-01.md#node-3) | `ConditioningKrea2Rebalance` | 3 / 0 | `CONDITIONING` |
-| [Conditioning Merge](docs-cn/ports-01.md#node-4) | `ConditioningMerge` | 8 / 0 | `CONDITIONING` |
-| [Conditioning Merge (List)](docs-cn/ports-01.md#node-5) | `ConditioningMergeList` | 7 / 0 | `CONDITIONING` |
-| [Conditioning Merge (Multi)](docs-cn/ports-01.md#node-6) | `ConditioningMergeMulti` | 7 / 4 | `CONDITIONING` |
-| [Conditioning Unfreeze](docs-cn/ports-01.md#node-7) | `ConditioningUnfreeze` | 1 / 0 | `CONDITIONING` |
-| [Ideogram 4 Encode Rebalance](docs-cn/ports-01.md#node-8) | `Ideogram4EncodeRebalance` | 2 / 8 | `CONDITIONING` |
-| [Ideogram 4 Image Edit Rebalance](docs-cn/ports-01.md#node-9) | `Ideogram4EditRebalance` | 5 / 8 | `CONDITIONING` |
-| [Krea 2 Encode Rebalance](docs-cn/ports-01.md#node-10) | `Krea2EncodeRebalance` | 2 / 8 | `CONDITIONING` |
-| [Krea 2 Image Edit Rebalance](docs-cn/ports-02.md#node-11) | `Krea2EditRebalance` | 5 / 8 | `CONDITIONING` |
-| [Krea 2 Image Edit Rebalance Steering](docs-cn/ports-02.md#node-12) | `Krea2EditRebalanceSteering` | 4 / 8 | `CONDITIONING` |
-| [Qwen VL List Encode Rebalance](docs-cn/ports-02.md#node-13) | `QwenVLListEncodeRebalance` | 2 / 12 | `CONDITIONING` |
-| [Rebalance CFG Custom](docs-cn/ports-02.md#node-14) | `RebalanceCFG` | 6 / 0 | `CONDITIONING` |
-| [Rebalance Guider](docs-cn/ports-02.md#node-15) | `RebalanceGuider` | 3 / 0 | `CONDITIONING` |
-| [Step Rebalance](docs-cn/ports-02.md#node-16) | `StepRebalance` | 4 / 0 | `CONDITIONING` |
-| [Any](docs-cn/ports-02.md#node-17) | `Any` | 1 / 0 | `*` |
-| [Color Image](docs-cn/ports-02.md#node-18) | `SolidColorImage` | 3 / 0 | `IMAGE` |
-| [Concatenate](docs-cn/ports-02.md#node-19) | `Concatenate` | 10 / 0 | `STRING` |
-| [Float 1.00](docs-cn/ports-02.md#node-20) | `FloatNormalized` | 1 / 0 | `FLOAT` |
-| [Float 10.00](docs-cn/ports-03.md#node-21) | `Float10` | 1 / 0 | `FLOAT` |
-| [Float Exact](docs-cn/ports-03.md#node-22) | `FloatExact` | 1 / 0 | `FLOAT` |
-| [Input](docs-cn/ports-03.md#node-23) | `Input` | 1 / 0 | `*` |
-| [List String Index](docs-cn/ports-03.md#node-24) | `ListStringIndex` | 2 / 0 | `STRING` |
-| [Load Image Full](docs-cn/ports-03.md#node-25) | `LoadImageFull` | 1 / 0 | `IMAGE` · `MASK` · `STRING` |
-| [Load Image Newest](docs-cn/ports-03.md#node-26) | `LoadImageNewest` | 2 / 0 | `IMAGE` · `MASK` · `STRING` |
-| [Load Images](docs-cn/ports-03.md#node-27) | `LoadImages` | 3 / 0 | `IMAGE` · `MASK` · `STRING` |
-| [Omni Node](docs-cn/ports-03.md#node-28) | `OmniNodeAPI` | 1 / 0 | `*` |
-| [Omni Node Guide](docs-cn/ports-03.md#node-29) | `OmniNodeGuide` | 4 / 1 | 无输出端口 |
-| [Omni Node Manual](docs-cn/ports-03.md#node-30) | `OmniNode` | 1 / 1 | `*` |
-| [Save Images](docs-cn/ports-04.md#node-31) | `SaveImages` | 5 / 0 | `IMAGE` |
-| [String (Inline 5)](docs-cn/ports-04.md#node-32) | `StringInline5` | 1 / 5 | `STRING` |
-| [String (Inline)](docs-cn/ports-04.md#node-33) | `StringInline` | 1 / 2 | `STRING` |
-| [String to List](docs-cn/ports-04.md#node-34) | `StringToList` | 4 / 0 | `STRING` |
-| [Switch](docs-cn/ports-04.md#node-35) | `Switch` | 1 / 2 | `*` |
-| [Border Mask &amp; Crop Detector](docs-cn/ports-04.md#node-36) | `BorderMaskDetector` | 8 / 0 | `MASK` · `IMAGE` |
-| [Image Aspect Ratio Crop](docs-cn/ports-04.md#node-37) | `ImageAspectRatioCrop` | 4 / 0 | `IMAGE` · `STRING` |
-| [Image Resolution Cap](docs-cn/ports-04.md#node-38) | `ImageResolutionCap` | 4 / 0 | `IMAGE` |
-| [Uncrop Image](docs-cn/ports-04.md#node-39) | `UncropImage` | 3 / 0 | `IMAGE` |
-| [Mask Aspect Ratio BBox](docs-cn/ports-04.md#node-40) | `MaskAspectRatioBBox` | 4 / 0 | `MASK` · `STRING` |
-| [Mask Opacity](docs-cn/ports-05.md#node-41) | `MaskOpacity` | 2 / 0 | `MASK` |
-| [Uncrop Mask](docs-cn/ports-05.md#node-42) | `UncropMask` | 2 / 0 | `MASK` |
-| [List Display](docs-cn/ports-05.md#node-43) | `ListDisplay` | 3 / 0 | `STRING` |
-| [Load Images (Blaze)](docs-cn/ports-05.md#node-44) | `LoadImagesBlaze` | 5 / 2 | `IMAGE` · `MASK` · `INT` |
-| [Load LoRA (Block)](docs-cn/ports-05.md#node-45) | `LoraLoaderBlock` | 5 / 0 | `MODEL` |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
