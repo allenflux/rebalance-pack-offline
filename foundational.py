@@ -1,3 +1,4 @@
+# Modified for offline deployment by allenflux, version 2.3.4
 """
     Foundational utility nodes for the OmniNode custom node pack.
 
@@ -60,17 +61,7 @@ class _AnyType(str):
 _ANY = _AnyType("*")
 
 
-def _normalize_path(path):
-    """Normalize a path: strip whitespace, unify separators, and resolve
-    relative paths against the current working directory."""
-    if not path:
-        return path
-    path = path.strip()
-    path = path.replace('\\', '/')
-    path = os.path.normpath(path)
-    if not os.path.isabs(path):
-        path = os.path.abspath(path)
-    return path
+from ._local_paths import media_path as _normalize_path, within
 
 
 def _load_single_image(file_path):
@@ -78,6 +69,7 @@ def _load_single_image(file_path):
     Mirrors the behavior of ComfyUI's LoadImage but operates on an arbitrary
     path. Returns None for the image if the file could not be loaded.
     """
+    file_path = _normalize_path(file_path)
     try:
         img = node_helpers.pillow(Image.open, file_path)
     except Exception as e:
@@ -114,7 +106,7 @@ def _load_single_image(file_path):
 def _read_image_metadata(image_path):
 
     try:
-        with Image.open(image_path) as img:
+        with Image.open(_normalize_path(image_path)) as img:
             info = img.info or {}
     except Exception as e:
         print(f"Warning: Could not read metadata from {image_path}: {e}")
@@ -139,7 +131,7 @@ def _read_image_metadata(image_path):
 def _read_sibling_txt(image_path):
 
     base, _ = os.path.splitext(image_path)
-    txt_path = base + ".txt"
+    txt_path = _normalize_path(base + ".txt")
     if not os.path.isfile(txt_path):
         return ""
     try:
@@ -405,7 +397,7 @@ class LoadImageFull:
 
     def main(self, image):
         input_dir = folder_paths.get_input_directory()
-        image_path = os.path.join(input_dir, image)
+        image_path = within(input_dir, image)
 
         image_tensor, mask, mask_inverted = _load_single_image(image_path)
         if image_tensor is None:
@@ -419,7 +411,7 @@ class LoadImageFull:
     @classmethod
     def IS_CHANGED(cls, image):
         input_dir = folder_paths.get_input_directory()
-        image_path = os.path.join(input_dir, image)
+        image_path = within(input_dir, image)
         if not os.path.isfile(image_path):
             return ""
         m = hashlib.sha256()
@@ -1183,7 +1175,7 @@ class SaveImage:
             base, fname = self._build_filename(
                 clean_prefix, ext, padding, counter,
                 batch_number, num_images)
-            file_path = os.path.join(full_output_folder, fname)
+            file_path = within(full_output_folder, fname)
 
             # Collision handling: if the file exists, go 1 counter higher
             # until a free slot is found. If the counter limit is exceeded
@@ -1195,14 +1187,14 @@ class SaveImage:
                     base, fname = self._build_filename(
                         clean_prefix, ext, padding, counter,
                         batch_number, num_images)
-                    file_path = os.path.join(full_output_folder, fname)
+                    file_path = within(full_output_folder, fname)
 
             if os.path.exists(file_path):
                 n = 1
                 while os.path.exists(file_path):
                     suffix = self._collision_suffix(n)
                     fname = f"{base}{suffix}.{ext}"
-                    file_path = os.path.join(full_output_folder, fname)
+                    file_path = within(full_output_folder, fname)
                     n += 1
 
             self._write_image(img, file_path, format, metadata)
@@ -1231,6 +1223,7 @@ class SaveImage:
         """
         try:
             import folder_paths
+            within(folder_paths.get_output_directory(), filename_prefix)
             full_output_folder, filename, counter, subfolder, _ = \
                 folder_paths.get_save_image_path(
                     f"{filename_prefix}.{ext}",

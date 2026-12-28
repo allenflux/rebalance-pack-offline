@@ -1,3 +1,4 @@
+# Modified for offline deployment by allenflux, version 2.3.4
 import math
 import os
 
@@ -1562,16 +1563,20 @@ class ConditioningFreeze:
         if not _COMFY_AVAILABLE:
             raise RuntimeError("Conditioning Freeze requires ComfyUI (folder_paths).")
 
-        filename = str(filename).strip() or "conditioning.pt"
-        if not filename.endswith(".pt"):
-            filename += ".pt"
-
-        base = folder_paths.get_input_directory()
-        out_dir = os.path.join(base, "conditioning")
+        from ._local_paths import cache_file
+        from tempfile import NamedTemporaryFile
+        full_path = cache_file(filename)
+        out_dir = os.path.dirname(full_path)
         os.makedirs(out_dir, exist_ok=True)
-
-        full_path = os.path.join(out_dir, filename)
-        torch.save(conditioning, full_path)
+        tmp_path = None
+        try:
+            with NamedTemporaryFile(dir=out_dir, delete=False) as tmp:
+                tmp_path = tmp.name
+                torch.save(conditioning, tmp)
+            os.replace(tmp_path, full_path)
+        finally:
+            if tmp_path and os.path.exists(tmp_path):
+                os.unlink(tmp_path)
 
         return {"ui": {"text": ["Saved conditioning to " + full_path]}}
 
@@ -1594,18 +1599,19 @@ class ConditioningUnfreeze:
         if not _COMFY_AVAILABLE:
             raise RuntimeError("Conditioning Unfreeze requires ComfyUI (folder_paths).")
 
-        filename = str(filename).strip() or "conditioning.pt"
-        if not filename.endswith(".pt"):
-            filename += ".pt"
-
-        base = folder_paths.get_input_directory()
-        in_dir = os.path.join(base, "conditioning")
-        full_path = os.path.join(in_dir, filename)
-
+        from ._local_paths import cache_file
+        from ._offline_memory import check_allocation
+        full_path = cache_file(filename)
         if not os.path.isfile(full_path):
-            raise FileNotFoundError("Conditioning file not found: " + full_path)
-
-        conditioning = torch.load(full_path, map_location="cpu")
+            raise FileNotFoundError("请先用 ConditioningFreeze 写入 filename，缺少 " + full_path)
+        with open(full_path, "rb") as stream:
+            check_allocation(os.fstat(stream.fileno()).st_size * 2, "cpu", "ConditioningUnfreeze")
+            conditioning = torch.load(stream, map_location="cpu", weights_only=True)
+        if not isinstance(conditioning, (list,tuple)) or not all(
+            isinstance(pair,(tuple,list)) and len(pair)==2 and torch.is_tensor(pair[0]) and isinstance(pair[1],dict)
+            for pair in conditioning
+        ):
+            raise ValueError("filename 不是有效的 CONDITIONING 缓存，请重新生成。")
         return (conditioning,)
 
 

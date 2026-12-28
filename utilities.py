@@ -1,3 +1,4 @@
+# Modified for offline deployment by allenflux, version 2.3.4
 
 # [comfyui-offline] 运行前内存预检与离线安全辅助加载
 def _load_offline_mem_helper():
@@ -55,9 +56,11 @@ def _register_file_list_route():
     async def _list_files(request):
         directory_path = request.query.get("directory_path", "")
         ext = request.query.get("ext", "")
-        subfolder_depth = int(request.query.get("subfolder_depth", "-1"))
-
-        directory_path = _resolve_directory_path(directory_path)
+        try:
+            subfolder_depth = int(request.query.get("subfolder_depth", "-1"))
+            directory_path = _resolve_directory_path(directory_path)
+        except (ValueError, OSError, RuntimeError):
+            return web.json_response({"error":"请检查 directory_path 和 subfolder_depth。"},status=400)
         if not directory_path or not os.path.isdir(directory_path):
             return web.json_response([])
 
@@ -110,10 +113,7 @@ VALID_EXTENSIONS = ('.jpg', '.jpeg', '.png', '.webp', '.tga')
 _VALID_SET = frozenset(VALID_EXTENSIONS)
 
 
-def _resolve_directory_path(directory_path):
-    if directory_path and not os.path.isabs(directory_path) and args.base_directory:
-        return os.path.join(args.base_directory, directory_path)
-    return directory_path
+from ._local_paths import media_path as _resolve_directory_path, within
 
 
 def _collect_image_files(directory_path, subfolder_depth):
@@ -122,7 +122,7 @@ def _collect_image_files(directory_path, subfolder_depth):
     if subfolder_depth == 0:
         for file in os.listdir(directory_path):
             if os.path.splitext(file)[1].lower() in _VALID_SET:
-                image_paths.append(os.path.join(directory_path, file))
+                image_paths.append(within(directory_path, file))
     else:
         base_depth = directory_path.rstrip(os.sep).count(os.sep)
         for root, _, files in os.walk(directory_path):
@@ -132,7 +132,7 @@ def _collect_image_files(directory_path, subfolder_depth):
                     continue
             for file in files:
                 if os.path.splitext(file)[1].lower() in _VALID_SET:
-                    image_paths.append(os.path.join(root, file))
+                    image_paths.append(within(root, file))
     image_paths.sort()
     return image_paths
 
@@ -445,7 +445,7 @@ class ListDisplay:
         directory_path = _resolve_directory_path(directory_path)
         if not directory_path or not os.path.isdir(directory_path):
             return float("NaN")
-        full = os.path.join(directory_path, filename)
+        full = within(directory_path, filename)
         try:
             return os.path.getmtime(full)
         except OSError:
@@ -475,7 +475,7 @@ class ListDisplay:
         directory_path = _resolve_directory_path(directory_path)
         if not directory_path or not os.path.isdir(directory_path):
             raise FileNotFoundError(f"Directory '{directory_path}' cannot be found.")
-        full = os.path.join(directory_path, filename)
+        full = within(directory_path, filename)
         if not os.path.isfile(full):
             raise FileNotFoundError(f"File '{filename}' not found in '{directory_path}'.")
         return (filename,)

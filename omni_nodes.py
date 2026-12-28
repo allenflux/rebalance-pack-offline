@@ -1,3 +1,4 @@
+# Modified for offline deployment by allenflux, version 2.3.4
 from __future__ import annotations
 
 import ast
@@ -289,50 +290,43 @@ def _normalize_input_entry(entry: Any) -> Tuple[Any, Dict[str, Any]]:
 
 
 
-_SOURCE_CACHE: Dict[str, Tuple[type, OmniSpec]] = {}
-
-
 def compile_omni_class(source: str) -> Tuple[Optional[type], OmniSpec]:
-
-    spec = parse_omni_source(source)
-    if spec.error:
+    """Select a preinstalled node by an administrator's exact workflow digest."""
+    import hashlib
+    import json
+    import os
+    spec = OmniSpec()
+    if not isinstance(source, str) or not source.strip() or len(source) > 262144:
+        spec.error = "code 或 omni_code 应提供非空文本，长度不超过 262144 字符。"
         return None, spec
-    if not spec.raw_source.strip():
-        spec.error = "Empty source."
-        return None, spec
-
-    cached = _SOURCE_CACHE.get(source)
-    if cached is not None:
-        return cached[0], spec
-
-    namespace: Dict[str, Any] = {}
-    for name in _KNOWN_TYPE_NAMES:
-        namespace[name] = name
-
+    digest = hashlib.sha256(source.encode("utf-8")).hexdigest()
     try:
-        code = compile(spec.raw_source, "<omni_pasted>", "exec")
-        exec(code, namespace)
-    except Exception:
-        spec.error = "Failed to compile/execute pasted source:\n" + traceback.format_exc()
+        mapping = json.loads(os.environ.get("COMFYUI_REBALANCE_OMNI_MAP", "{}"))
+    except ValueError:
+        mapping = None
+    key = mapping.get(digest) if isinstance(mapping, dict) else None
+    if not isinstance(key, str) or not key:
+        spec.error = ('禁止直接运行工作流或模型生成的 Python。请管理员先审核、安装对应节点并设置 '
+                      'COMFYUI_REBALANCE_OMNI_MAP，例如 {"'+digest+'":"ReviewedNode"}。')
         return None, spec
-
-    cls = _find_class_in_namespace(namespace, spec.class_name)
-    if cls is None:
-        spec.error = f"Could not find class {spec.class_name!r} in pasted source."
+    from nodes import NODE_CLASS_MAPPINGS
+    cls = NODE_CLASS_MAPPINGS.get(key)
+    if not isinstance(cls, type) or cls in (OmniNode, OmniNodeGuide, OmniNodeAPI):
+        spec.error = "COMFYUI_REBALANCE_OMNI_MAP 只能指向已注册的非 Omni 节点，请检查 class_type。"
         return None, spec
-
-    _SOURCE_CACHE[source] = (cls, spec)
+    spec.function = getattr(cls, "FUNCTION", "")
+    if not isinstance(spec.function, str) or not spec.function.isidentifier() or spec.function.startswith("_"):
+        spec.error = "请检查已安装节点的 FUNCTION。"
+        return None, spec
+    schema = cls.INPUT_TYPES()
+    spec.class_name = cls.__name__
+    spec.required = schema.get("required", {})
+    spec.optional = schema.get("optional", {})
+    spec.return_types = tuple(cls.RETURN_TYPES)
+    if len(spec.return_types) > 24:
+        spec.error = "Omni 最多支持 24 个输出。"
+        return None, spec
     return cls, spec
-
-
-def _find_class_in_namespace(namespace: Dict[str, Any], name: str) -> Optional[type]:
-    if name in namespace and isinstance(namespace[name], type):
-        return namespace[name]
-    for v in namespace.values():
-        if isinstance(v, type) and hasattr(v, "INPUT_TYPES"):
-            return v
-    return None
-
 
 
 class OmniNode:
@@ -506,12 +500,15 @@ def _call_openrouter(
     HTTP-Referer / X-Title headers and Connection: close session tweak that
     avoid ConnectionResetError 10054 from OpenRouter.
     """
+    if _os.environ.get("COMFYUI_REBALANCE_ALLOW_OPENROUTER") != "1":
+        raise RuntimeError("OmniNodeGuide 默认断网。如需调用 OpenRouter，请管理员设置 COMFYUI_REBALANCE_ALLOW_OPENROUTER=1。")
+    api_key = api_key or _os.environ.get("OPENROUTER_API_KEY", "")
     if _requests is None:
         raise RuntimeError("OmniNode: 'requests' package is required for OpenRouter calls.")
     if not api_key or not api_key.startswith("sk-or-"):
         raise RuntimeError(
-            "OmniNode: a valid OpenRouter API key is required. Add an "
-            "OmniNodeGuide node to the graph and set its api_key."
+            "请配置 OPENROUTER_API_KEY（例如 sk-or-…）"
+            "或填写 OmniNodeGuide.api_key，避免分享含密钥的工作流。"
         )
 
     headers = {
@@ -544,7 +541,7 @@ def _call_openrouter(
             "https://openrouter.ai/api/v1/chat/completions",
             headers=headers,
             json=payload,
-            timeout=timeout,
+            timeout=timeout, allow_redirects=False,
         )
         response.raise_for_status()
         return response.json()
@@ -563,6 +560,10 @@ _OMNI_CODE_LOCK = _threading.Lock()
 
 def _set_generated_code(node_id: str, code: str) -> None:
     with _OMNI_CODE_LOCK:
+        if len(code) > 262144:
+            raise ValueError("生成文本超出 262144 字符。")
+        if len(_OMNI_GENERATED_CODE) >= 64:
+            _OMNI_GENERATED_CODE.pop(next(iter(_OMNI_GENERATED_CODE)))
         _OMNI_GENERATED_CODE[str(node_id)] = code
 
 
@@ -589,6 +590,10 @@ def _register_omni_build_route() -> None:
 
     @routes.post("/rebalance_pack/omni_build")
     async def _omni_build(request):
+        return web.json_response(
+            {"error": "OmniNode dynamic code generation is disabled in offline hardened mode."},
+            status=403,
+        )
         try:
             body = await request.json()
         except Exception:
